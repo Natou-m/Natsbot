@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0a">
+<title>Natbot — Trouve les meilleures affaires</title>
+<style>
+:root{--bg:#080d0a;--panel:#101914;--panel2:#142019;--line:#26382c;--green:#75f09a;--muted:#9aaba0;--white:#f2f7f3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173b26 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;gap:14px;margin-bottom:30px}.logo{width:52px;height:52px;border-radius:16px;background:var(--green);color:#07120a;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 0 30px #75f09a33}.brand{font-size:23px;font-weight:850;letter-spacing:1px}.tag{color:var(--muted);font-size:12px}.status{margin-left:auto;border:1px solid #326342;color:var(--green);padding:5px 10px;border-radius:999px;font-size:12px}
+.hero{margin:20px 0 24px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-1.6px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:620px;margin:0}
+.command{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin:24px 0}.command input{flex:1;min-width:0;background:transparent;border:0;color:var(--white);font:700 18px ui-monospace,monospace;outline:none;padding:6px}.btn{border:0;border-radius:12px;background:var(--green);color:#061109;font-weight:800;padding:12px 18px;cursor:pointer}.btn:hover{filter:brightness(1.07)}.btn.secondary{background:#203528;color:var(--green);border:1px solid #31543b}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) 300px;gap:16px}.card{background:linear-gradient(180deg,#121c16,#0e1511);border:1px solid var(--line);border-radius:18px;padding:19px}.card h2{font-size:17px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#b9c8bd;font-size:12px;margin:0 0 6px}.field input,.field select{width:100%;background:#0a110c;border:1px solid #2a3b30;border-radius:10px;color:var(--white);padding:11px 12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:7px;background:#0a110c;border:1px solid #2a3b30;border-radius:10px;padding:9px 11px;color:#dce7df;font-size:13px}.check input{accent-color:var(--green)}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);margin:13px 0 0}.side{display:flex;flex-direction:column;gap:14px}.feature{display:flex;gap:10px;align-items:flex-start;margin:11px 0;color:#d6e2d9;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:6px;flex:none}.results{margin-top:18px;display:none}.results.show{display:block}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.result{border:1px solid var(--line);background:#0e1711;border-radius:13px;padding:13px;margin:9px 0}.result strong{display:block}.result small{color:var(--muted)}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{color:var(--green);text-decoration:none;border:1px solid #31543b;padding:7px 10px;border-radius:9px;font-size:12px}.links a:hover{background:#183322}.notice{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}.footer{color:#718078;font-size:11px;margin-top:24px;text-align:center}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.status{font-size:11px}.command{flex-wrap:wrap}.command input{flex-basis:100%}.command button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">N</div>
+    <div><div class="brand">NATBOT</div><div class="tag">FASHION DEAL FINDER</div></div>
+    <div class="status">● PRÊT À CHERCHER</div>
+  </header>
+
+  <section class="hero">
+    <h1>Les bonnes affaires.<br><span>Pas les prix forts.</span></h1>
+    <p>Définis tes filtres, lance <b>N/bot</b> et ouvre les recherches correspondantes sur les plateformes de seconde main.</p>
+  </section>
+
+  <form id="searchForm">
+    <div class="command">
+      <input id="command" aria-label="Commande Natbot" value="N/bot" autocomplete="off">
+      <button class="btn" type="submit">Activer Natbot ↗</button>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <h2>⌕ Tes filtres de recherche</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="category">Catégorie</label>
+            <select id="category">
+              <option>Tous les vêtements</option><option>T-shirts et hauts</option><option>Sweats et pulls</option><option>Pantalons et jeans</option><option>Vestes et manteaux</option><option>Chaussures</option><option>Ensembles et survêtements</option><option>Shorts</option><option>Robes et jupes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="brand">Marque</label>
+            <input id="brand" placeholder="Ex. Nike Tech, Adidas, Zara">
+          </div>
+          <div class="field">
+            <label for="size">Taille</label>
+            <select id="size"><option>Toutes les tailles</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>36</option><option>38</option><option>40</option><option>42</option><option>44</option><option>46</option></select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget maximum (€)</label>
+            <input id="budget" type="number" min="1" max="10000" value="80" placeholder="80">
+          </div>
+          <div class="field">
+            <label for="condition">État</label>
+            <select id="condition"><option>Tous les états</option><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select>
+          </div>
+          <div class="field">
+            <label for="location">Localisation (facultatif)</label>
+            <input id="location" placeholder="Ex. Paris, 30 km">
+          </div>
+          <div class="field wide">
+            <label>Plateformes</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="vinted" checked> Vinted</label>
+              <label class="check"><input type="checkbox" id="leboncoin" checked> Leboncoin</label>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Trouver les vêtements ↗</button>
+          <button class="btn secondary" type="reset">Réinitialiser</button>
+        </div>
+        <p class="hint">Natbot prépare des recherches à partir de tes filtres. Les annonces, prix, tailles et stocks doivent être vérifiés sur le site vendeur.</p>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <h2>✦ Ce que fait Natbot</h2>
+          <div class="feature"><i class="dot"></i><span>Recherche par marque, taille et catégorie</span></div>
+          <div class="feature"><i class="dot"></i><span>Budget maximum pour cibler les petits prix</span></div>
+          <div class="feature"><i class="dot"></i><span>Filtres d'état, dont neuf avec étiquette</span></div>
+          <div class="feature"><i class="dot"></i><span>Accès direct aux recherches Vinted et Leboncoin</span></div>
+          <div class="feature"><i class="dot"></i><span>Liens séparés pour comparer les offres</span></div>
+        </section>
+        <section class="card">
+          <h2>⌘ Commande</h2>
+          <div style="font:800 25px ui-monospace,monospace;color:var(--green)">N/bot</div>
+          <p class="hint">Saisis cette commande puis active Natbot pour lancer ta recherche.</p>
+        </section>
+      </aside>
+    </div>
+  </form>
+
+  <section class="card results" id="results" aria-live="polite">
+    <div class="result-head"><h2 style="margin:0">Résultats de recherche</h2><span class="status">Liens préparés</span></div>
+    <p id="summary" class="hint"></p>
+    <div id="resultList"></div>
+    <div class="notice">Important : cette version est un prototype côté navigateur. Elle ouvre les recherches sur les plateformes mais ne récupère pas automatiquement leurs annonces ni ne vérifie leur disponibilité. Les prix et frais de livraison sont affichés par les vendeurs. Respecte les conditions d'utilisation des plateformes.</div>
+  </section>
+  <div class="footer">NATBOT · Projet indépendant, non affilié à Vinted ou Leboncoin.</div>
+</div>
+<script>
+const form=document.getElementById('searchForm');
+function makeSearch(e){
+  e.preventDefault();
+  const cmd=document.getElementById('command').value.trim();
+  if(cmd.toLowerCase()!=='n/bot'){alert('Pour activer Natbot, saisis exactement : N/bot');return;}
+  const category=document.getElementById('category').value;
+  const brand=document.getElementById('brand').value.trim();
+  const size=document.getElementById('size').value;
+  const budget=document.getElementById('budget').value;
+  const condition=document.getElementById('condition').value;
+  const location=document.getElementById('location').value.trim();
+  if(!budget || Number(budget)<1){alert('Indique un budget maximum valide.');return;}
+  const terms=[brand,category==='Tous les vêtements'?'vêtement':category,size==='Toutes les tailles'?'':('taille '+size),condition==='Tous les états'?'':condition,location].filter(Boolean).join(' ');
+  const q=terms+' prix maximum '+budget+' euros';
+  const enc=encodeURIComponent(q);
+  const items=[];
+  if(document.getElementById('vinted').checked){
+    items.push({name:'Vinted',detail:'Recherche correspondant à tes filtres',url:'https://www.google.com/search?q='+encodeURIComponent('site:vinted.fr/items '+q)});
+  }
+  if(document.getElementById('leboncoin').checked){
+    items.push({name:'Leboncoin',detail:'Recherche correspondant à tes filtres',url:'https://www.google.com/search?q='+encodeURIComponent('site:leboncoin.fr/ad/ '+q)});
+  }
+  if(!items.length){alert('Sélectionne au moins une plateforme.');return;}
+  document.getElementById('summary').textContent='Filtres : '+q+'. Budget maximum : '+budget+' €.';
+  const list=document.getElementById('resultList');list.innerHTML='';
+  items.forEach(item=>{
+    const div=document.createElement('div');div.className='result';
+    const strong=document.createElement('strong');strong.textContent=item.name;
+    const small=document.createElement('small');small.textContent=item.detail;
+    const links=document.createElement('div');links.className='links';
+    const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ouvrir la recherche ↗';
+    links.appendChild(a);div.append(strong,small,links);list.appendChild(div);
+  });
+  const result=document.getElementById('results');result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+form.addEventListener('submit',makeSearch);
+form.addEventListener('reset',()=>{setTimeout(()=>{document.getElementById('results').classList.remove('show');document.getElementById('command').value='N/bot';},0);});
+</script>
+</body>
+</html>
